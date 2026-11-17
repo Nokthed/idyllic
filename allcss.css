@@ -1,0 +1,841 @@
+/* IDYLLIC - partie 1/4 : socle, en-tete, accueil, index des rubriques, pied de page.
+   Ordre de chargement : 1, 2, 3, 4 (le cascade en depend). Garder le CSS natif AwesomeBB. */
+html.idyllic-theme {
+  --idy-bg: #faf9f7;
+  --idy-surface: #fffefa;
+  --idy-soft: #f1efeb;
+  --idy-text: #151515;
+  --idy-muted: #6a6a68;
+  --idy-line: #e8e5e0;
+  --idy-accent: #ff6b4a;
+  --idy-focus: #6858b8;
+  --idy-halo: .53;
+  --idy-width: 1080px;
+  color-scheme: light;
+  background: var(--idy-bg);
+}
+html.idyllic-theme[data-idyllic-theme="dark"] {
+  --idy-bg: #0b0b0c;
+  --idy-surface: #151516;
+  --idy-soft: #1c1c1e;
+  --idy-text: #f2f1ee;
+  --idy-muted: #9c9c99;
+  --idy-line: #232324;
+  --idy-focus: #c4b5fd;
+  --idy-halo: .16;
+  color-scheme: dark;
+}
+html.idyllic-theme body.idyllic-v2 {
+  display: block;
+  height: auto;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  background: var(--idy-bg);
+  color: var(--idy-text);
+  font: 400 15px/1.6 "DM Sans", sans-serif;
+  word-break: normal;
+}
+.idyllic-v2 .idy-container,
+.idyllic-v2 .idy-header__inner,
+.idyllic-v2 #wrap {
+  width: calc(100% - 48px);
+  max-width: var(--idy-width);
+  min-width: 0;
+  margin: 0 auto;
+  padding: 0;
+  box-sizing: border-box;
+}
+.idyllic-v2 #wrap { position: relative; flex: none; font-size: 15px; }
+.idyllic-v2 :where(.idy-header,.idy-home,.idy-board,.idy-recent,.idy-footer,.idy-footer-links) a { text-decoration: none; }
+.idyllic-v2 :where(.idy-header,.idy-home,.idy-board,.idy-recent,.idy-footer,.idy-footer-links) a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.idyllic-v2 :where(.idy-header,.idy-home,.idy-board,.idy-recent,.idy-footer,.idy-footer-links) :is(a,button,input,summary):focus-visible {
+  outline: 2px solid var(--idy-focus);
+  outline-offset: 4px;
+}
+.idyllic-v2 :where(.idy-header,.idy-home,.idy-board,.idy-recent,.idy-footer) [hidden] { display: none !important; }
+.idyllic-v2 .idy-skip {
+  position: absolute; z-index: 999; left: 16px; top: 8px;
+  padding: 8px 16px; border-radius: 8px; background: var(--idy-text); color: var(--idy-bg);
+  transform: translateY(-180%);
+}
+.idyllic-v2 .idy-skip:focus { transform: none; }
+/* En-tete : une seule ligne a la largeur de la maquette. */
+.idyllic-v2 .idy-header {
+  position: relative; z-index: 100; isolation: isolate;
+  width: 100%; min-height: 84px; height: auto; margin: 0; padding: 0;
+  border: 0; box-shadow: none; background: transparent; color: var(--idy-text);
+  line-height: 1.5; white-space: normal; word-break: normal; overflow: visible;
+}
+.idyllic-v2 .idy-header::before {
+  content: ""; pointer-events: none; position: absolute; z-index: -1;
+  top: -160px; left: max(0px, calc((100% - 1080px) / 2));
+  width: min(100%, 1080px); height: 500px;
+  background: radial-gradient(ellipse at 34% 26%, #f7b69b 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 30%, #e6afd4 0%, transparent 48%),
+    radial-gradient(ellipse at 73% 54%, #b9c5ef 0%, transparent 48%);
+  opacity: var(--idy-halo); filter: blur(50px);
+}
+.idyllic-v2 .idy-header__inner { display: flex; align-items: center; gap: 36px; min-height: 84px; }
+.idyllic-v2 #logo-link {
+  display: inline-flex; align-items: center; gap: 10px; flex: 0 0 auto;
+  float: none; position: static; width: auto; height: auto; margin: 0 8px 0 0; padding: 0;
+  background: transparent; color: var(--idy-text); line-height: 1; text-decoration: none;
+}
+.idyllic-v2 .idy-brand-dot { display: block; width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg,#ff9b80,#e286cb 55%,#96a0ec); }
+.idyllic-v2 .idy-brand-name { font-size: 22px; font-weight: 600; letter-spacing: -.7px; }
+.idyllic-v2 .idy-nav { display: flex; align-items: center; gap: 32px; }
+.idyllic-v2 .idy-nav a { color: var(--idy-muted); font-size: 14px; white-space: nowrap; }
+.idyllic-v2 .idy-nav a[aria-current] { color: var(--idy-text); }
+.idyllic-v2 .idy-actions { display: flex; align-items: center; gap: 22px; margin-left: auto; }
+.idyllic-v2 .idy-icon,
+.idyllic-v2 #main-menu-btn,
+.idyllic-v2 #header-user,
+.idyllic-v2 #header-notif {
+  display: inline-flex; justify-content: center; align-items: center; position: relative;
+  float: none; flex: 0 0 auto; width: 28px; min-width: 28px; height: 36px;
+  margin: 0; padding: 0; border: 0; border-radius: 50%; box-shadow: none;
+  background: transparent; color: var(--idy-muted); font: inherit; line-height: 1; cursor: pointer;
+}
+.idyllic-v2 #main-menu-btn { display: none; }
+.idyllic-v2 .idy-header .material-icons { font-size: 19px; line-height: 1; }
+.idyllic-v2 .idy-icon:hover,.idyllic-v2 #header-user:hover,.idyllic-v2 #header-notif:hover { color: var(--idy-text); background: var(--idy-soft); }
+.idyllic-v2 #header-user img { width: 28px; height: 28px; max-width: 28px; border-radius: 50%; object-fit: cover; }
+.idyllic-v2 .idy-login { color: var(--idy-muted); font-size: 14px; }
+.idyllic-v2 .idy-header .idy-join { display: inline-block; padding: 8px 19px; border-radius: 999px; background: var(--idy-text); color: var(--idy-bg); font-size: 14px; line-height: 1.4; white-space: nowrap; text-decoration: none; }
+.idyllic-v2 .idy-header .idy-join:hover { opacity: .85; }
+.idyllic-v2 .idy-header__search { width: calc(100% - 48px); max-width: var(--idy-width); margin: 0 auto; padding-bottom: 16px; }
+.idyllic-v2 #search-main {
+  display: flex; float: none; position: relative; width: 560px; max-width: 100%; height: auto;
+  margin: 0 0 0 auto; padding: 0; border: 1px solid var(--idy-line); border-radius: 14px; background: var(--idy-bg);
+}
+.idyllic-v2 #search-main input { display: block; position: static; width: 100%; min-width: 0; height: 48px; margin: 0; padding: 12px 16px; border: 0; border-radius: 14px; background: transparent; color: var(--idy-text); font: inherit; box-shadow: none; }
+.idyllic-v2 #search-main button { position: static; flex: 0 0 48px; width: 48px; border: 0; border-radius: 14px; background: transparent; color: var(--idy-muted); cursor: pointer; }
+.idyllic-v2 #main-menu,.idyllic-v2 #main-user-menu,.idyllic-v2 #notif-menu { z-index: 999; max-width: calc(100vw - 24px); max-height: 80vh; overflow-y: auto; border: 1px solid var(--idy-line); border-radius: 12px; background: var(--idy-surface); color: var(--idy-text); box-shadow: 0 12px 40px #0002; }
+.idyllic-v2 :is(#main-menu,#main-user-menu,#notif-menu).hidden { display: none; }
+.idyllic-v2 :is(#main-menu,#main-user-menu,#notif-menu) a { color: var(--idy-text); }
+.idyllic-v2 .main-menu-headline { background: transparent; color: var(--idy-muted); border-color: var(--idy-line); }
+.idyllic-v2 #header-banner { display: none; }
+/* Accueil : les mesures sont prises a partir de la maquette 1440 px. */
+.idyllic-v2 #index.idy-home { display: flow-root; clear: both; float: none; width: 100%; height: auto; margin: 0; }
+.idyllic-v2 #index.idy-home > .main-inner { display: block; float: none; width: 100%; min-width: 0; margin: 0; padding: 0; background: transparent; }
+.idyllic-v2 .idy-hero { padding: 84px 0 88px; }
+.idyllic-v2 .idy-hero h1 { max-width: 820px; margin: 0 0 24px; padding: 0; border: 0; color: var(--idy-text); font: 600 64px/1.08 "DM Sans",sans-serif; letter-spacing: -.045em; text-transform: none; }
+.idyllic-v2 .idy-hero p { max-width: 580px; margin: 0 0 34px; color: var(--idy-muted); font-size: 18px; line-height: 1.6; }
+.idyllic-v2 .idy-home-search { display: flex; align-items: center; gap: 10px; width: 560px; max-width: 100%; min-height: 54px; margin: 0; padding: 0 18px; border: 1px solid var(--idy-line); border-radius: 16px; background: transparent; }
+.idyllic-v2 .idy-home-search input { flex: 1; min-width: 0; width: 100%; height: auto; margin: 0; padding: 14px 0; border: 0; outline: none; background: transparent; color: var(--idy-text); font: inherit; box-shadow: none; }
+.idyllic-v2 .idy-home-search input::placeholder,.idyllic-v2 #search-main input::placeholder { color: var(--idy-muted); opacity: 1; }
+.idyllic-v2 .idy-home-search button { display: grid; place-items: center; flex: 0 0 20px; width: 20px; height: 30px; padding: 0; border: 0; background: transparent; color: var(--idy-muted); cursor: pointer; }
+.idyllic-v2 .idy-home-search .material-icons { font-size: 19px; }
+.idyllic-v2 .idy-home-search kbd { padding: 0 7px; border: 1px solid var(--idy-line); border-radius: 5px; color: var(--idy-muted); font: 12px/20px ui-monospace,monospace; }
+.idyllic-v2 .idy-home-search:focus-within { outline: 2px solid var(--idy-focus); outline-offset: 3px; }
+.idyllic-v2 .idy-section-head { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0; padding: 0 0 14px; border: 0; background: transparent; }
+.idyllic-v2 .idy-section-head h2 { margin: 0; padding: 0; border: 0; color: var(--idy-text); font: 500 14px/1.6 "DM Sans",sans-serif; text-transform: none; }
+.idyllic-v2 .idy-section-head > a { color: var(--idy-muted); font-size: 13px; }
+.idyllic-v2 #idy-recent-slot { margin-bottom: 96px; }
+.idyllic-v2 .idy-recent { margin: 0; padding: 0; border: 0; background: transparent; color: var(--idy-text); box-shadow: none; }
+.idyllic-v2 .idy-recent-body { margin: 0; padding: 0; border-top: 1px solid var(--idy-line); }
+.idyllic-v2 .idy-recent-row { display: grid; grid-template-columns: minmax(0,1fr) 340px; align-items: center; gap: 24px; min-height: 61px; margin: 0; padding: 16px 0; border-bottom: 1px solid var(--idy-line); background: transparent; }
+.idyllic-v2 .idy-recent-row:last-child { border-bottom: 0; }
+.idyllic-v2 .idy-recent-title { display: block; min-width: 0; color: var(--idy-text); font-size: 16px; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
+.idyllic-v2 .idy-recent-info { display: grid; grid-template-columns: 132px minmax(0,1fr); align-items: center; gap: 24px; min-width: 0; color: var(--idy-muted); font-size: 13px; line-height: 1.5; }
+.idyllic-v2 .idy-recent-author { display: flex; align-items: center; gap: 8px; min-width: 0; grid-column: 1; grid-row: 1; overflow-wrap: anywhere; }
+.idyllic-v2 .idy-recent-author a { color: inherit; }
+.idyllic-v2 .idy-recent-author .usr_grp_clr { color: inherit !important; }
+.idyllic-v2 .idy-recent-author strong { font-weight: 400; }
+.idyllic-v2 .idy-author-initial { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 22px; width: 22px; height: 22px; border-radius: 50%; background: var(--idy-accent); color: white; font-size: 11px; font-style: italic; }
+.idyllic-v2 .idy-recent-time { grid-column: 2; grid-row: 1; color: var(--idy-muted); overflow-wrap: anywhere; }
+.idyllic-v2 .idy-home .introduction { margin: 0 0 40px; padding: 20px; border: 1px solid var(--idy-line); border-radius: 12px; background: var(--idy-soft); color: var(--idy-text); box-shadow: none; }
+.idyllic-v2 .idy-home .introduction :is(.block-header,.block-content) { background: transparent; color: var(--idy-text); }
+/* Grilles propres : pas de .forum-description, .forum-statistics ou .forum-header
+   qui declencheraient les calculs de largeur natifs d'AwesomeBB. */
+.idyllic-v2 .idy-board { --idy-count-width: 164px; --idy-last-width: 250px; color: var(--idy-text); }
+.idyllic-v2 .idy-category { position: relative; margin: 0 0 36px; padding: 0; border: 0; background: transparent; }
+.idyllic-v2 .idy-category:last-of-type { margin-bottom: 0; }
+.idyllic-v2 .idy-category-head,.idyllic-v2 .idy-forum-grid { display: grid; grid-template-columns: minmax(0,1fr) var(--idy-count-width) var(--idy-last-width); gap: 20px; align-items: center; }
+.idyllic-v2 .idy-category-head { position: relative; min-height: 0; padding: 0 0 8px; border-bottom: 1px solid var(--idy-line); color: var(--idy-muted); font: 12px/1.4 ui-monospace,monospace; }
+.idyllic-v2 .idy-category-title { min-width: 0; margin: 0; padding: 0; }
+.idyllic-v2 .idy-category-title :is(h1,h2,h3,a,span) { margin: 0; padding: 0; border: 0; color: inherit; font: inherit; }
+.idyllic-v2 .idy-column-counts,.idyllic-v2 .idy-forum-counts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: right; }
+.idyllic-v2 .idy-column-last { padding-right: 25px; }
+.idyllic-v2 .idy-category-toggle { position: absolute; right: -4px; top: -5px; display: grid; place-items: center; width: 26px; height: 26px; border: 0; border-radius: 50%; background: transparent; color: var(--idy-muted); cursor: pointer; font-size: 18px; line-height: 1; }
+.idyllic-v2 .idy-category-toggle:hover { background: var(--idy-soft); }
+.idyllic-v2 .idy-forum-row { position: relative; min-height: 96px; padding: 22px 0; border-bottom: 1px solid var(--idy-line); }
+.idyllic-v2 .idy-forum-row:last-child { border-bottom: 0; }
+.idyllic-v2 .idy-forum-description { min-width: 0; }
+.idyllic-v2 .idy-forum-heading { display: flex; align-items: baseline; gap: 12px; justify-content: space-between; position: relative; }
+.idyllic-v2 .idy-forum-description h3 { min-width: 0; margin: 0 0 4px; padding: 0; color: var(--idy-text); font: 500 21px/1.3 "DM Sans",sans-serif; letter-spacing: -.6px; }
+.idyllic-v2 .idy-forum-description h3 a { color: inherit; }
+.idyllic-v2 .idy-description { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; max-height: 1.6em; overflow: hidden; color: var(--idy-muted); font-size: 13px; line-height: 1.6; }
+.idyllic-v2 .idy-description p { margin: 0; }
+.idyllic-v2 .idy-subforums { flex: 0 0 auto; color: var(--idy-muted); font-size: 11px; }
+.idyllic-v2 .idy-subforums summary { list-style: none; cursor: pointer; }
+.idyllic-v2 .idy-subforums summary::-webkit-details-marker { display: none; }
+.idyllic-v2 .idy-subforums summary::after { content: " +"; }
+.idyllic-v2 .idy-subforums[open] summary::after { content: " \2212"; }
+.idyllic-v2 .idy-subforums > div { position: absolute; right: 0; top: 100%; z-index: 5; width: min(360px,calc(100vw - 48px)); padding: 16px; border: 1px solid var(--idy-line); border-radius: 10px; background: var(--idy-surface); box-shadow: 0 10px 32px #0002; color: var(--idy-muted); font-size: 13px; line-height: 1.8; }
+.idyllic-v2 .idy-subforums a { color: var(--idy-text); }
+.idyllic-v2 .idy-site-plan { flex: 0 0 auto; color: var(--idy-muted); font-size: 13px; }
+.idyllic-v2 .idy-site-plan > summary { list-style: none; cursor: pointer; }
+.idyllic-v2 .idy-site-plan > summary::-webkit-details-marker { display: none; }
+.idyllic-v2 .idy-site-plan > summary:hover { color: var(--idy-text); text-decoration: underline; text-underline-offset: 3px; }
+.idyllic-v2 .idy-site-plan > nav {
+  position: absolute; right: 0; top: 100%; z-index: 20;
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px;
+  width: min(600px,calc(100vw - 48px)); max-height: 65vh; overflow-y: auto;
+  padding: 24px; border: 1px solid var(--idy-line); border-radius: 12px;
+  background: var(--idy-surface); color: var(--idy-muted); box-shadow: 0 12px 36px #0002;
+}
+.idyllic-v2 .idy-site-plan:not([open]) > nav { display: none; }
+.idyllic-v2 .idy-site-plan a { color: var(--idy-text); overflow-wrap: anywhere; }
+.idyllic-v2 .idy-site-plan section { min-width: 0; }
+.idyllic-v2 .idy-site-plan h3 { margin: 0 0 8px; font: 500 14px/1.5 "DM Sans",sans-serif; color: var(--idy-text); }
+.idyllic-v2 .idy-site-plan ul { margin: 0; padding: 0; list-style: none; }
+.idyllic-v2 .idy-site-plan li { margin: 0 0 5px; font-size: 12px; line-height: 1.6; }
+.idyllic-v2 .idy-site-plan li a { color: var(--idy-muted); }
+.idyllic-v2 .idy-forum-status { position: absolute; left: -15px; top: 35px; width: 7px; height: 7px; }
+.idyllic-v2 .idy-status-dot { display: block; width: 7px; height: 7px; border-radius: 50%; background: transparent; }
+.idyllic-v2 :is(.cat_new,.forum_new) > .idy-forum-status .idy-status-dot { background: var(--idy-accent); }
+.idyllic-v2 .idy-forum-counts { color: var(--idy-muted); font: 13px/1.6 ui-monospace,monospace; }
+.idyllic-v2 .idy-forum-counts > span > span { display: none; }
+.idyllic-v2 .idy-category.type-table-classified :is(.idy-count-posts,.idy-column-posts) { display: none; }
+.idyllic-v2 .idy-category.type-table-classified :is(.idy-forum-counts,.idy-column-counts) { grid-template-columns: minmax(0,1fr); }
+.idyllic-v2 .idy-forum-last { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.idyllic-v2 .idy-last-avatar { flex: 0 0 30px; width: 30px; height: 30px; overflow: hidden; border-radius: 50%; background: var(--idy-soft); }
+.idyllic-v2 .idy-last-avatar img { display: block; width: 30px; height: 30px; max-width: 30px; max-height: 30px; object-fit: cover; border-radius: 50%; }
+.idyllic-v2 .idy-last-inner { min-width: 0; font-size: 12px; line-height: 1.4; color: var(--idy-muted); }
+.idyllic-v2 .idy-last-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--idy-text); font-weight: 500; overflow-wrap: anywhere; }
+.idyllic-v2 .idy-last-author,.idyllic-v2 .idy-last-time { color: var(--idy-muted); font-size: 12px; }
+.idyllic-v2 .idy-last-author :is(i,.last-post-icon) { display: none; }
+.idyllic-v2 .idy-last-author .usr_grp_clr { color: inherit !important; }
+.idyllic-v2 .idy-last-author strong { font-weight: 400; }
+.idyllic-v2 .idy-last-time i { display: none; }
+.idyllic-v2 .idy-last-time::before { content: ", "; }
+.idyllic-v2 .idy-last-time a { color: inherit; }
+.idyllic-v2 #sidebar.idy-home-sidebar { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; clear: both; float: none; width: 100%; margin: 48px 0 0; padding: 0; }
+.idyllic-v2 #sidebar > .box { min-width: 0; margin: 0; padding: 16px; border: 1px solid var(--idy-line); border-radius: 12px; background: var(--idy-surface); color: var(--idy-text); }
+.idyllic-v2 #sidebar > .box > :is(.box-head,.box-body) { margin: 0; padding: 8px 0; background: transparent; color: inherit; }
+.idyllic-v2 #sidebar > div[style]:empty { display: none; }
+/* Contenir les encarts larges dans leur zone, au lieu d'elargir toute la page.
+   Le contenu reste consultable par defilement dans cette zone. */
+.idyllic-v2 .idy-embed-zone {
+  max-width: 100%; min-width: 0;
+  overflow-x: auto !important;
+  overscroll-behavior-x: contain;
+}
+.idyllic-v2 #wrap.idy-has-leading-embed .idy-hero { padding-top: 40px; }
+.idyllic-v2.idy-has-footer-embed footer.idy-footer { margin-top: 40px; }
+/* Footer compact : chiffres reels raccourcis progressivement par idyllic.js. */
+.idyllic-v2 footer.idy-footer { clear: both; width: 100%; margin: 120px 0 0; padding: 0; border: 0; background: transparent; color: var(--idy-muted); font-size: 12px; }
+.idyllic-v2 .idy-footer-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 14px 28px; padding: 24px 0 18px; border-top: 1px solid var(--idy-line); }
+.idyllic-v2 .idy-footer-brand { flex: 1 1 285px; margin: 0; font-size: 12px; }
+.idyllic-v2 .idy-footer-brand a { color: inherit; font-weight: 400; }
+.idyllic-v2 .idy-footer #forum-statistics.idy-footer-stats { display: flex; flex-wrap: wrap; gap: 4px 0; flex: 1 1 auto; float: none; width: auto; height: auto; min-height: 0; margin: 0; padding: 0; background: transparent; color: var(--idy-muted); font: 12px/1.7 ui-monospace,monospace; }
+.idyllic-v2 .idy-footer #forum-statistics.idy-footer-stats > span { display: inline; margin: 0; padding: 0; width: auto; height: auto; min-height: 0; max-width: none; color: inherit; font: inherit; }
+.idyllic-v2 .idy-footer-stats > span + span::before { content: ", "; }
+.idyllic-v2 .idy-footer-stats strong { display: inline; position: static; font: inherit; vertical-align: baseline; }
+.idyllic-v2 .idy-footer-nav { display: flex; flex: 0 0 auto; gap: 16px; margin-left: auto; }
+.idyllic-v2 .idy-footer-nav a { color: var(--idy-muted); }
+.idyllic-v2 .idy-footer-drawers { display: flex; align-items: start; flex-wrap: wrap; gap: 8px 28px; padding: 0 0 14px; }
+.idyllic-v2 .idy-community,.idyllic-v2 .idy-forum-options { margin: 0; padding: 0; border: 0; background: transparent; color: var(--idy-muted); font-size: 12px; }
+.idyllic-v2 .idy-community > summary,.idyllic-v2 .idy-forum-options > summary { cursor: pointer; width: fit-content; }
+.idyllic-v2 .idy-community > div,.idyllic-v2 .idy-forum-options > div { padding: 16px 0; line-height: 1.8; }
+.idyllic-v2 .idy-community .headline { display: block; margin-bottom: 12px; font-size: 13px; }
+.idyllic-v2 .idy-community a,.idyllic-v2 .idy-forum-options a { color: var(--idy-text); }
+.idyllic-v2 .idy-community em { font-style: normal; }
+.idyllic-v2 .idy-board > .idy-forum-options { margin: 12px 0; }
+.idyllic-v2 .idy-tools-links,.idyllic-v2 #header-navigation { display: flex; flex-wrap: wrap; float: none; position: static; gap: 10px 20px; width: auto; height: auto; margin: 0; padding: 12px 0; list-style: none; background: transparent; border: 0; font-size: 12px; }
+.idyllic-v2 :is(.idy-tools-links,#header-navigation) li { display: block; float: none; width: auto; margin: 0; padding: 0; }
+.idyllic-v2 :is(.idy-tools-links,#header-navigation) a { display: inline; height: auto; margin: 0; padding: 0; border: 0; background: transparent; color: var(--idy-muted); font: inherit; text-transform: none; }
+.idyllic-v2 :is(.idy-tools-links,#header-navigation) i { font-size: 15px; vertical-align: middle; }
+.idyllic-v2 .idy-text-button { display: inline; padding: 0; border: 0; background: transparent; color: var(--idy-text); font: inherit; cursor: pointer; text-decoration: underline; }
+.idyllic-v2 .idy-newest { margin: 12px 0 0; }
+.idyllic-v2 #page-footer.idy-footer-links { clear: both; width: 100%; margin: 0; padding: 0 0 28px; border: 0; background: transparent; color: var(--idy-muted); }
+.idyllic-v2 #page-footer.idy-footer-links > .wrap { width: calc(100% - 48px); max-width: var(--idy-width); margin: 0 auto; padding: 0; }
+.idyllic-v2 #page-footer .navbar { margin: 0; padding: 10px 0 0; border: 0; border-top: 1px solid var(--idy-line); border-radius: 0; background: transparent; }
+.idyllic-v2 #page-footer .linklist { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin: 0; padding: 0 0 8px; list-style: none; }
+.idyllic-v2 #page-footer .linklist li { float: none; width: auto; margin: 0; padding: 0; font-size: 10px; line-height: 1.8; }
+.idyllic-v2 #page-footer .linklist .rightside { flex: 1 1 300px; text-align: right; }
+.idyllic-v2 #page-footer a { margin-left: 0; color: var(--idy-muted); font-size: inherit; }
+.idyllic-v2 #page-footer .copyright { margin: 0; padding: 0; color: var(--idy-muted); font-size: 10px; }
+.idyllic-v2 #page-footer .footer-to-top a { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--idy-muted); box-shadow: none; line-height: 1; }
+.idyllic-v2 #page-footer .footer-to-top i { font-size: 15px; }
+@media (max-width: 1100px) {
+  .idyllic-v2 .idy-header__inner { gap: 24px; }
+  .idyllic-v2 .idy-nav { gap: 24px; }
+  .idyllic-v2 .idy-actions { gap: 16px; }
+  .idyllic-v2 .idy-board { --idy-count-width: 136px; --idy-last-width: 220px; }
+  .idyllic-v2 .idy-forum-description h3 { font-size: 20px; }
+}
+@media (max-width: 800px) {
+  .idyllic-v2 .idy-header__inner { flex-wrap: wrap; gap: 12px 20px; padding: 16px 0; }
+  .idyllic-v2 .idy-nav { order: 3; width: 100%; overflow-x: auto; gap: 28px; }
+  .idyllic-v2 #main-menu-btn { display: inline-flex; }
+  .idyllic-v2 .idy-hero { padding: 48px 0 64px; }
+  .idyllic-v2 .idy-hero h1 { font-size: clamp(38px,7vw,56px); }
+  .idyllic-v2 #idy-recent-slot { margin-bottom: 72px; }
+  .idyllic-v2 .idy-board { --idy-count-width: 100px; --idy-last-width: 185px; }
+  .idyllic-v2 .idy-forum-grid,.idyllic-v2 .idy-category-head { gap: 14px; }
+  .idyllic-v2 .idy-column-counts,.idyllic-v2 .idy-forum-counts { gap: 12px; }
+}
+@media (max-width: 700px) {
+  .idyllic-v2 .idy-hero p { font-size: 16px; }
+  .idyllic-v2 .idy-recent-row { grid-template-columns: minmax(0,1fr); gap: 6px; }
+  .idyllic-v2 .idy-recent-info { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; }
+  .idyllic-v2 .idy-recent-author { order: -1; }
+  .idyllic-v2 .idy-category-head { display: block; padding-bottom: 10px; }
+  .idyllic-v2 .idy-column-counts,.idyllic-v2 .idy-column-last { display: none; }
+  .idyllic-v2 .idy-category-toggle { top: -4px; right: 0; }
+  .idyllic-v2 .idy-forum-grid { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  .idyllic-v2 .idy-forum-counts { display: flex; gap: 16px; font-size: 12px; }
+  .idyllic-v2 .idy-forum-counts > span > span { display: inline; }
+  .idyllic-v2 .idy-description { -webkit-line-clamp: 2; max-height: 3.2em; }
+  .idyllic-v2 .idy-forum-row { padding: 20px 0; }
+  .idyllic-v2 .idy-forum-status { top: 30px; left: -13px; }
+  .idyllic-v2 .idy-forum-last { margin-top: 2px; }
+  .idyllic-v2 #sidebar.idy-home-sidebar { grid-template-columns: minmax(0,1fr); }
+  .idyllic-v2 footer.idy-footer { margin-top: 72px; }
+  .idyllic-v2 .idy-footer-nav { margin-left: 0; }
+  .idyllic-v2 .idy-footer-brand { flex-basis: 100%; }
+  .idyllic-v2 #page-footer .linklist .rightside { flex-basis: 100%; text-align: left; }
+  .idyllic-v2 #wrap.idy-has-leading-embed .idy-hero { padding-top: 32px; }
+  .idyllic-v2.idy-has-footer-embed footer.idy-footer { margin-top: 32px; }
+  .idyllic-v2 .idy-site-plan > nav { grid-template-columns: minmax(0,1fr); gap: 20px; padding: 20px; }
+}
+@media (max-width: 430px) {
+  .idyllic-v2 .idy-container,.idyllic-v2 .idy-header__inner,.idyllic-v2 #wrap,.idyllic-v2 .idy-header__search,.idyllic-v2 #page-footer.idy-footer-links > .wrap { width: calc(100% - 40px); }
+  .idyllic-v2 .idy-header__inner { gap: 10px; }
+  .idyllic-v2 #logo-link { gap: 7px; margin: 0; }
+  .idyllic-v2 .idy-brand-name { font-size: 20px; }
+  .idyllic-v2 .idy-actions { gap: 10px; }
+  .idyllic-v2 .idy-actions > .idy-login { display: none; }
+  .idyllic-v2 .idy-header .idy-join { padding: 8px 12px; font-size: 12px; }
+  .idyllic-v2 .idy-actions .idy-icon { width: 24px; min-width: 24px; }
+  .idyllic-v2 .idy-hero { padding: 40px 0 56px; }
+  .idyllic-v2 .idy-hero h1 { font-size: 38px; }
+  .idyllic-v2 .idy-home-search { padding: 0 12px; gap: 8px; font-size: 13px; }
+  .idyllic-v2 .idy-home-search kbd { display: none; }
+  .idyllic-v2 .idy-forum-heading { flex-wrap: wrap; gap: 0 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .idyllic-v2 :is(.idy-header,.idy-home,.idy-board,.idy-recent,.idy-footer) *,
+  .idyllic-v2 .idy-header::before { transition: none; animation: none; }
+}
+
+/* IDYLLIC - partie 2/4 : liste des sujets et page de rubrique (viewforum_body, topics_list_box).
+   A charger apres la partie 1. */
+
+/* Liste des sujets AwesomeBB */
+.idyllic-v2 #wrap .posts-header {
+  padding: 14px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--idy-line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--idy-muted);
+}
+.idyllic-v2 #wrap .posts-header .posts-title {
+  margin-left: 0;
+  padding-right: 0;
+  box-sizing: border-box;
+  color: var(--idy-text);
+  font-weight: 600;
+}
+.idyllic-v2 #wrap .posts-section {
+  margin-top: 0;
+  padding: 18px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--idy-line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--idy-muted);
+}
+.idyllic-v2 #wrap .posts-section .posts-description h3 a {
+  color: var(--idy-text);
+  font-family: "DM Sans", sans-serif;
+  font-weight: 500;
+}
+.idyllic-v2 #wrap .posts-section .posts-lastpost,
+.idyllic-v2 #wrap .posts-section .posts-statistics {
+  color: var(--idy-muted);
+}
+.idyllic-v2 #wrap .posts-section .posts-lastpost a {
+  color: var(--idy-text);
+}
+.idyllic-v2 #wrap .posts-section a:focus-visible {
+  outline: 2px solid var(--idy-focus);
+  outline-offset: 3px;
+}
+@media (max-width: 700px) {
+  .idyllic-v2 #wrap .posts-section,
+  .idyllic-v2 #wrap .posts-header {
+    padding-inline: 8px;
+  }
+}
+/* Rubriques AwesomeBB. Les selecteurs sont limites a viewforum_body. */
+.idyllic-v2 .idy-viewforum {
+  --idy-topic-columns: minmax(0, 1fr) 164px 220px;
+  padding-top: clamp(36px, 6vw, 80px);
+  color: var(--idy-text);
+}
+.idyllic-v2 .idy-forum-intro { margin: 0 0 36px; }
+.idyllic-v2 .idy-forum-intro #breadcrumbs { margin: 0 0 20px; color: var(--idy-muted); font-size: 13px; }
+.idyllic-v2 .idy-forum-intro #breadcrumbs a { color: inherit; }
+.idyllic-v2 .idy-forum-titlebar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; }
+.idyllic-v2 .idy-forum-titlebar h1 { margin: 0; font: 600 clamp(32px, 5vw, 52px)/1.12 "DM Sans", sans-serif; letter-spacing: -.04em; }
+.idyllic-v2 .idy-forum-titlebar h1 a { color: var(--idy-text); }
+.idyllic-v2 .idy-forum-titlebar .idy-new-topic { border-radius: 999px; color: var(--idy-bg); background: var(--idy-text); box-shadow: none; }
+.idyllic-v2 .idy-forum-intro #page-desc { margin-top: 10px; color: var(--idy-muted); }
+.idyllic-v2 #wrap .idy-viewforum .posts-header:not(.sticky-separator),
+.idyllic-v2 #wrap .idy-viewforum .posts-content {
+  display: grid;
+  grid-template-columns: var(--idy-topic-columns);
+  align-items: center;
+  gap: 16px;
+}
+.idyllic-v2 #wrap .idy-viewforum .posts-header:not(.sticky-separator) { padding: 12px 0 12px 42px; }
+.idyllic-v2 #wrap .idy-viewforum .posts-header:not(.sticky-separator)::after { content: none; }
+.idyllic-v2 #wrap .idy-viewforum .posts-section { padding: 18px 0; }
+.idyllic-v2 .idy-viewforum .posts-section:not(.posts-empty) { display: flow-root; }
+.idyllic-v2 #wrap .idy-viewforum .posts-content { margin-left: 42px; }
+.idyllic-v2 #wrap .idy-viewforum :is(.posts-title,.posts-description,.posts-statistics,.posts-statistics-header,.posts-lastpost,.posts-lastpost-header) {
+  float: none;
+  width: auto;
+  min-width: 0;
+  padding-inline: 0;
+}
+.idyllic-v2 #wrap .idy-viewforum .posts-description h3 {
+  float: none;
+  width: auto;
+  padding-right: 0 !important; /* AwesomeBB calcule un retrait en ligne. */
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.idyllic-v2 #wrap .idy-viewforum :is(.posts-statistics,.posts-statistics-header) {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 8px;
+  text-align: right;
+  font: 12px/1.5 ui-monospace, monospace;
+}
+.idyllic-v2 #wrap .idy-viewforum :is(.posts-statistics,.posts-statistics-header) > span {
+  float: none; width: auto; margin: 0; padding: 0; color: var(--idy-muted); background: transparent;
+}
+.idyllic-v2 .idy-viewforum .posts-lastpost { display: flex; align-items: center; gap: 10px; }
+.idyllic-v2 .idy-viewforum .posts-lastpost .avatar-default { flex: 0 0 28px; margin: 0; }
+.idyllic-v2 .idy-viewforum .posts-lastpost-inner { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.idyllic-v2 .idy-forum-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-block: 20px; }
+.idyllic-v2 .idy-forum-details { padding-block: 12px; border-top: 1px solid var(--idy-line); color: var(--idy-muted); }
+.idyllic-v2 .idy-forum-details summary { cursor: pointer; }
+.idyllic-v2 .idy-forum-details > div { padding-top: 8px; }
+@media (min-width: 701px) {
+  .idyllic-v2 #wrap .idy-viewforum .posts-statistics > span > span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+}
+@media (max-width: 700px) {
+  .idyllic-v2 #wrap .idy-viewforum .posts-header:not(.sticky-separator),
+  .idyllic-v2 #wrap .idy-viewforum .posts-content { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .idyllic-v2 #wrap .idy-viewforum :is(.posts-statistics-header,.posts-lastpost-header) { display: none; }
+  .idyllic-v2 #wrap .idy-viewforum .posts-statistics { display: flex; flex-wrap: wrap; gap: 8px 16px; text-align: left; }
+}
+.idyllic-v2 .idy-forum-controls #sort-box { position: relative; }
+.idyllic-v2 .idy-forum-controls .sort-form {
+  inset-inline-end: 0;
+  width: min(240px, calc(100vw - 48px));
+  padding: 14px;
+  border: 1px solid var(--idy-line);
+  border-radius: 10px;
+  background: var(--idy-surface);
+  color: var(--idy-text);
+}
+@media (max-width: 700px) {
+  .idyllic-v2 .idy-forum-controls .sort-form { position: static; margin-top: 8px; }
+}
+/* Rubriques : neutraliser les dimensions et les surfaces natives de la liste. */
+.idyllic-v2 #wrap .idy-forum-intro #breadcrumbs {
+  display: block; float: none; position: static; width: auto; height: auto;
+  background: none; box-shadow: none; line-height: 1.6;
+}
+.idyllic-v2 #wrap .idy-forum-intro #breadcrumbs a {
+  display: inline; float: none; padding: 0; background: none; color: inherit;
+  border: 0; border-radius: 0; line-height: inherit;
+}
+.idyllic-v2 #wrap .idy-forum-intro #breadcrumbs a::before,
+.idyllic-v2 #wrap .idy-forum-intro #breadcrumbs a::after,
+.idyllic-v2 #wrap .idy-forum-intro #breadcrumbs i { display: none; }
+.idyllic-v2 #wrap .idy-forum-titlebar { clear: both; }
+.idyllic-v2 #wrap .idy-forum-intro #page-desc {
+  float: none; width: auto; margin: 12px 0 0; padding: 0; background: none;
+}
+.idyllic-v2 #wrap .idy-forum-intro .page-desc-content { padding: 0; }
+.idyllic-v2 #wrap .idy-viewforum .idy-rubric-nav:not([hidden]) {
+  display: flex; flex-wrap: wrap; gap: 8px 26px; margin-bottom: 8px;
+  border-bottom: 1px solid var(--idy-line);
+}
+.idyllic-v2 .idy-rubric-nav a { padding: 9px 0; color: var(--idy-muted); font-size: 14px; }
+.idyllic-v2 .idy-rubric-nav [aria-current] { color: var(--idy-text); border-bottom: 1px solid currentColor; }
+.idyllic-v2 .idy-subforum-details { padding-block: 12px; color: var(--idy-muted); }
+.idyllic-v2 .idy-subforum-details summary { cursor: pointer; }
+.idyllic-v2 .idy-subforum-details[open] .idy-subforum-source { padding-top: 16px; }
+.idyllic-v2 #wrap .idy-viewforum .posts-section {
+  position: relative; padding-block: 15px; min-height: 78px;
+}
+.idyllic-v2 #wrap .idy-viewforum .posts-content {
+  float: none; width: auto; margin: 0 0 0 20px; padding: 0;
+}
+.idyllic-v2 #wrap .idy-viewforum .posts-header:not(.sticky-separator) { padding-inline: 20px 0; }
+.idyllic-v2 #wrap .idy-viewforum .posts-title i,
+.idyllic-v2 #wrap .idy-viewforum .posts-lastpost-header i { display: none; }
+.idyllic-v2 #wrap .idy-viewforum .posts-icon {
+  position: absolute; inset: 22px auto auto 0; float: none;
+  width: 14px; height: 18px; margin: 0; padding: 0;
+  color: var(--idy-muted); background: none; line-height: 18px;
+}
+.idyllic-v2 #wrap .idy-viewforum .posts-icon > i { font-size: 13px; }
+.idyllic-v2 #wrap .idy-viewforum .posts-icon.post_no_new:not(.folder_announce,.folder_global,.folder_sticky) > i { opacity: .35; }
+.idyllic-v2 #wrap .idy-viewforum .posts-description h3 { color: var(--idy-muted); font-size: 16px; }
+.idyllic-v2 #wrap .idy-viewforum .posts-description :is(p,.topic-description) {
+  float: none; width: auto; margin: 0; color: var(--idy-muted); font-size: 13px;
+}
+.idyllic-v2 #wrap .idy-viewforum .posts-lastpost {
+  position: static; width: auto; min-width: 0; height: auto; padding: 0; margin: 0;
+  border: 0; background: none; color: var(--idy-muted); box-shadow: none;
+}
+.idyllic-v2 #wrap .idy-viewforum .posts-lastpost-inner {
+  position: static; width: auto; min-width: 0; padding: 0; margin: 0;
+  background: none; font-size: 12px; line-height: 1.5;
+}
+.idyllic-v2 #wrap .idy-viewforum .posts-lastpost-inner :is(.posts-lastpost-author,.posts-lastpost-time) { color: var(--idy-muted); }
+.idyllic-v2 #wrap .idy-viewforum .posts-lastpost-inner :is(.posts-lastpost-author,.posts-lastpost-time) > i { display: none; }
+.idyllic-v2 #wrap .idy-viewforum .posts-lastpost .avatar-default img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+@media (max-width: 700px) {
+  .idyllic-v2 #wrap .idy-viewforum .posts-section { min-height: 0; }
+  .idyllic-v2 #wrap .idy-viewforum .posts-content { grid-template-columns: minmax(0, 1fr); }
+  .idyllic-v2 #wrap .idy-viewforum .posts-statistics { position: static; width: auto; padding: 0; margin: 0; background: none; }
+  .idyllic-v2 #wrap .idy-viewforum .posts-statistics::after { content: none; }
+}
+
+/* Finitions de la liste publiee. */
+.idyllic-v2 #wrap .idy-forum-intro #breadcrumbs { padding: 0; }
+.idyllic-v2 #wrap .idy-forum-intro #breadcrumbs span { padding: 0; background: none; }
+.idyllic-v2 #wrap .idy-viewforum .posts-description h3::before,
+.idyllic-v2 #wrap .idy-viewforum .posts-description h3::after {
+  content: none;
+}
+.idyllic-v2 #wrap .idy-viewforum .posts-description h3 {
+  background: none;
+  mask-image: none;
+}
+.idyllic-v2 #wrap .idy-viewforum .posts-description h3 a { font-size: 16px; }
+.idyllic-v2 #wrap .idy-viewforum .posts-section :is(.posts-description,.posts-lastpost-author) .usr_grp_clr {
+  color: var(--idy-muted) !important;
+}
+.idyllic-v2 #wrap .idy-viewforum .posts-description .topic-description {
+  display: block;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.idyllic-v2 #wrap .idy-viewforum .posts-description .topic-description:empty { display: none; }
+.idyllic-v2 #wrap .idy-viewforum .posts-lastpost-time { overflow-wrap: anywhere; }
+
+/* IDYLLIC - partie 3/4 : lecture d'un sujet (viewtopic_body) et fiches de ressources.
+   A charger apres la partie 2. */
+
+/* Lecture - grille 780 / 230 de la maquette, donnees natives. */
+.idyllic-v2:has(#topic.idy-topic) .idy-header::before { content: none; }
+.idyllic-v2 #wrap #topic.idy-topic { --idy-reading-width: 780px; padding: 40px 0 0; min-width: 0; }
+.idyllic-v2 #wrap #topic.idy-topic .topic-header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 32px; padding: 0; }
+.idyllic-v2 #wrap #topic.idy-topic #breadcrumbs { flex: 0 0 100%; display: block; position: static; float: none; width: auto; height: auto; margin: 0 0 16px; padding: 0; background: none; box-shadow: none; color: var(--idy-muted); font-size: 12px; line-height: 1.7; }
+.idyllic-v2 #wrap #topic.idy-topic #breadcrumbs a { display: inline; float: none; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; line-height: inherit; }
+.idyllic-v2 #wrap #topic.idy-topic #breadcrumbs span { padding: 0; background: none; }
+.idyllic-v2 #wrap #topic.idy-topic #breadcrumbs a::before,
+.idyllic-v2 #wrap #topic.idy-topic #breadcrumbs a::after,
+.idyllic-v2 #wrap #topic.idy-topic #breadcrumbs i { display: none; }
+.idyllic-v2 #wrap #topic.idy-topic .topic-header h1 { flex: 0 0 100%; float: none; width: 100%; max-width: none; margin: 0 0 12px; padding: 0; color: var(--idy-text); font: 500 clamp(28px,3.3vw,46px)/1.08 "DM Sans",sans-serif; letter-spacing: -.04em; overflow-wrap: anywhere; }
+.idyllic-v2 #wrap #topic.idy-topic .topic-header h1 a { color: inherit; }
+.idyllic-v2 #wrap #topic.idy-topic .topic-header > .btn { float: none; margin: 0; padding: 9px 16px; min-height: 36px; height: auto; border: 1px solid var(--idy-line); border-radius: 999px; background: transparent; color: var(--idy-text); box-shadow: none; font: 400 13px/1.4 "DM Sans",sans-serif; }
+.idyllic-v2 #wrap #topic.idy-topic .topic-header > .btn:hover { background: var(--idy-soft); }
+.idyllic-v2 #wrap #topic.idy-topic .topic-actions { float: none; margin: 0 0 18px; }
+.idyllic-v2 #wrap #topic.idy-topic .topic-actions:not(:has(a,button,input)) { display: none; }
+.idyllic-v2 #wrap #topic.idy-topic .post-wrap { display: flex; flex-direction: column; min-width: 0; margin: 0 0 28px; padding: 0; background: none; box-shadow: none; }
+.idyllic-v2 #wrap #topic.idy-topic .post-wrap > .post-body { order: 1; display: grid; grid-template-columns: minmax(0,780px) minmax(0,230px); align-items: start; justify-content: space-between; gap: 40px; width: 100%; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+.idyllic-v2 #wrap #topic.idy-topic .post-body > .post { display: block; float: none; width: auto; min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--idy-text); box-shadow: none; }
+.idyllic-v2 #wrap #topic.idy-topic .post > .post-content { min-width: 0; margin: 0; padding: 0; color: var(--idy-text); font-size: 15px; line-height: 1.75; overflow-wrap: anywhere; }
+.idyllic-v2 #wrap #topic.idy-topic .post-content img { max-width: 100%; height: auto; }
+.idyllic-v2 #wrap #topic.idy-topic .idy-post-byline { display: flex; align-items: center; gap: 12px; min-height: 42px; margin: 0 0 22px; color: var(--idy-text); font-size: 14px; line-height: 1.5; }
+.idyllic-v2 #wrap #topic.idy-topic .idy-post-avatar { flex: 0 0 42px; }
+.idyllic-v2 #wrap #topic.idy-topic .idy-post-avatar:empty { display: none; }
+.idyllic-v2 #wrap #topic.idy-topic .idy-post-avatar img { display: block; width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
+.idyllic-v2 #wrap #topic.idy-topic .idy-post-date { color: var(--idy-muted); font-size: 12px; }
+.idyllic-v2 #wrap #topic.idy-topic :is(.idy-post-name,.idy-post-profile) .usr_grp_clr { color: var(--idy-text) !important; }
+.idyllic-v2 #wrap #topic.idy-topic .post-body > .idy-post-profile { position: static; float: none; width: auto; min-width: 0; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; text-align: left; color: var(--idy-muted); font-size: 12px; }
+.idyllic-v2 #wrap #topic.idy-topic .idy-post-facts { margin: 0; }
+.idyllic-v2 #wrap #topic.idy-topic .idy-post-facts > div { display: grid; grid-template-columns: 58px minmax(0,1fr); gap: 12px; padding: 11px 0; border-top: 1px solid var(--idy-line); }
+.idyllic-v2 #wrap #topic.idy-topic .idy-post-facts :is(dt,dd) { margin: 0; padding: 0; }
+.idyllic-v2 #wrap #topic.idy-topic .idy-post-facts dd { color: var(--idy-text); text-align: right; overflow-wrap: anywhere; }
+.idyllic-v2 #wrap #topic.idy-topic .idy-profile-details { border-top: 1px solid var(--idy-line); padding: 12px 0; }
+.idyllic-v2 #wrap #topic.idy-topic .idy-profile-details > summary { cursor: pointer; font-size: 12px; text-align: left; }
+.idyllic-v2 #wrap #topic.idy-topic .idy-profile-details[open] > summary { margin-bottom: 18px; }
+.idyllic-v2 #wrap #topic.idy-topic .idy-profile-details :is(.post-author,.post-author-avatar,.post-author-details,.post-author-rpg) { float: none; position: static; width: auto; margin: 0 0 12px; padding: 0; text-align: left; color: inherit; }
+.idyllic-v2 #wrap #topic.idy-topic .idy-profile-details .post-author-name { color: var(--idy-text); font-size: 14px; }
+.idyllic-v2 #wrap #topic.idy-topic .idy-profile-details .post-author-title { display: block; font-size: 12px; }
+.idyllic-v2 #wrap #topic.idy-topic .idy-profile-details .avatar-big { width: auto; height: auto; margin: 0; background: none; }
+.idyllic-v2 #wrap #topic.idy-topic .idy-profile-details .avatar-big img { width: 48px; height: 48px; object-fit: cover; border-radius: 50%; }
+.idyllic-v2 #wrap #topic.idy-topic .post-author-details { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; }
+.idyllic-v2 #wrap #topic.idy-topic .post-author-details :is(dt,dd) { margin: 0; padding: 0; }
+.idyllic-v2 #wrap #topic.idy-topic .post-author-details .label span { color: var(--idy-muted) !important; }
+.idyllic-v2 #wrap #topic.idy-topic .post-author-status { background: none; }
+.idyllic-v2 #wrap #topic.idy-topic .post-wrap > .post-header { order: 2; display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 12px; width: min(100%,780px); min-height: 0; margin: 16px 0 0; padding: 0 0 24px; border: 0; border-bottom: 1px solid var(--idy-line); background: none; color: var(--idy-muted); box-shadow: none; }
+.idyllic-v2 #wrap #topic.idy-topic .post-header h2 { display: block; float: none; margin: 0; padding: 0; max-width: 100%; font: 400 12px/1.5 "DM Sans",sans-serif; }
+.idyllic-v2 #wrap #topic.idy-topic .post-header h2 > :is(i,img),
+.idyllic-v2 #wrap #topic.idy-topic .post-header .post-date { display: none; }
+.idyllic-v2 #wrap #topic.idy-topic .post-heading-wrap { margin: 0; padding: 0; }
+.idyllic-v2 #wrap #topic.idy-topic .post-heading-wrap a { color: var(--idy-muted); }
+.idyllic-v2 #wrap #topic.idy-topic .post-buttons { position: static; float: none; margin: 0; padding: 0; }
+.idyllic-v2 #wrap #topic.idy-topic .post-buttons ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
+.idyllic-v2 #wrap #topic.idy-topic .post-buttons li:empty { display: none; }
+.idyllic-v2 #wrap #topic.idy-topic .post-footer { margin: 20px 0 0; padding: 0; background: none; color: var(--idy-muted); }
+.idyllic-v2 #wrap #topic.idy-topic .post-footer .rep-button { border: 1px solid var(--idy-line); border-radius: 999px; background: none; color: var(--idy-muted); box-shadow: none; }
+.idyllic-v2 #wrap #topic.idy-topic .post-footer .rep-button:hover { color: var(--idy-text); background: var(--idy-soft); }
+.idyllic-v2 #wrap #topic.idy-topic .post-content :is(blockquote,.codebox) { max-width: 100%; margin: 20px 0; padding: 16px 18px; border: 1px solid var(--idy-line); border-radius: 12px; background: var(--idy-surface); color: var(--idy-text); box-shadow: none; }
+.idyllic-v2 #wrap #topic.idy-topic .post-content .codebox dt { padding: 0 0 12px; border-bottom: 1px solid var(--idy-line); color: var(--idy-muted); font-size: 12px; }
+.idyllic-v2 #wrap #topic.idy-topic .post-content .codebox dd { margin: 0; padding: 12px 0 0; }
+.idyllic-v2 #wrap #topic.idy-topic .post-content :is(pre,code) { max-width: 100%; box-sizing: border-box; background: var(--idy-surface); color: var(--idy-text); font: 13px/1.8 Consolas,monospace; tab-size: 2; }
+.idyllic-v2 #wrap #topic.idy-topic .post-content pre { overflow-x: auto; white-space: pre; overflow-wrap: normal; padding: 16px; border-radius: 12px; }
+.idyllic-v2 #wrap #topic.idy-topic .post-content .codebox code { display: block; max-height: 540px; overflow: auto; white-space: pre; overflow-wrap: normal; padding: 0; }
+.idyllic-v2 #wrap #topic.idy-topic .post-content .hljs { background: var(--idy-surface); color: var(--idy-text); }
+.idyllic-v2 #wrap #topic.idy-topic :is(.block,.block-header,.block-content) { background: transparent; color: var(--idy-muted); box-shadow: none; }
+.idyllic-v2 #wrap #topic.idy-topic > .block { border-top: 1px solid var(--idy-line); margin: 28px 0; border-radius: 0; }
+.idyllic-v2 #wrap #topic.idy-topic > .block :is(.block-header,.block-content) { padding: 12px 0; }
+.idyllic-v2 #wrap #topic.idy-topic .idy-quick-reply { width: min(100%,780px); margin: 32px 0; }
+.idyllic-v2 #wrap #topic.idy-topic .idy-quick-reply:empty { display: none; }
+.idyllic-v2 #wrap #topic.idy-topic .btn-fixed { background: var(--idy-text); color: var(--idy-bg); box-shadow: none; }
+.idyllic-v2 #wrap #topic.idy-topic :is(a,button,summary):focus-visible { outline: 2px solid var(--idy-focus); outline-offset: 4px; }
+@media (max-width: 800px) {
+  .idyllic-v2 #wrap #topic.idy-topic { padding-top: 24px; }
+  .idyllic-v2 #wrap #topic.idy-topic .post-wrap > .post-body { grid-template-columns: minmax(0,1fr); gap: 20px; }
+  .idyllic-v2 #wrap #topic.idy-topic .idy-post-facts { display: none; }
+  .idyllic-v2 #wrap #topic.idy-topic .post-body > .idy-post-profile { padding: 0; }
+  .idyllic-v2 #wrap #topic.idy-topic .topic-header { margin-bottom: 24px; }
+  .idyllic-v2 #wrap #topic.idy-topic .topic-header h1 { font-size: clamp(28px,7vw,40px); }
+  .idyllic-v2 #wrap #topic.idy-topic .post-content .codebox { padding: 12px; }
+  .idyllic-v2 #wrap #topic.idy-topic .post-content :is(pre,code) { font-size: 12px; }
+}
+
+.idyllic-v2 #wrap #topic.idy-topic .topic-header h1 > a { display: block; max-width: 820px; }
+.idyllic-v2 #wrap #topic.idy-topic #breadcrumbs a, .idyllic-v2 #wrap #topic.idy-topic #breadcrumbs span { margin: 0; text-indent: 0; }
+.idyllic-v2:has(#topic.idy-topic) #wrap > div:has(> .inner > [style*="min-width"]) { max-width: 100%; overflow-x: auto !important; overflow-y: hidden !important; }
+.idyllic-v2 #wrap #topic.idy-topic .idy-profile-details :is(.award_more,.dd_award):empty { display: none; }
+.idyllic-v2 #wrap #topic.idy-topic .idy-profile-details .box-body { background: none; color: inherit; }
+.idyllic-v2 #wrap #topic.idy-topic .post-author-contact { float: none; margin: 8px 0 0; padding: 0; }
+.idyllic-v2 #wrap #topic.idy-topic .post-author-contact > i { background: var(--idy-soft); color: var(--idy-text); border: 1px solid var(--idy-line); border-radius: 6px; }
+.idyllic-v2 #wrap #topic.idy-topic .post-author-contact .dropdown-box { background: var(--idy-surface); color: var(--idy-text); border: 1px solid var(--idy-line); }
+.idyllic-v2 #wrap #topic.idy-topic .post-footer .rep-cat { background: transparent; color: inherit; border-right: 1px solid var(--idy-line); }
+.idyllic-v2 #wrap #topic.idy-topic :is(.block-ptrafic a,.block-content a) { color: var(--idy-muted); }
+.idyllic-v2 #wrap #topic.idy-topic :is(.block-ptrafic a,.block-content a):hover { color: var(--idy-text); }
+.idyllic-v2 #wrap #topic.idy-topic .post-header { scroll-margin-top: 24px; }
+.idyllic-v2 #wrap #topic.idy-topic .post-body { scroll-margin-top: 24px; }
+.idyllic-v2 #wrap #topic.idy-topic .post-buttons-mobile:not(:has(.dropdown-box a,.dropdown-box button,.dropdown-box [onclick])) { display: none; }
+/* Fiches de ressources deja presentes dans les messages du forum. */
+.idyllic-v2 #wrap #topic.idy-topic .libreservice { width: 100%; max-width: 100%; margin: 0; padding: 0; background: none; color: var(--idy-text); text-align: left; }
+.idyllic-v2 #wrap #topic.idy-topic .libreservice :is(.libreservice-author,.libreservice-infos,.libreservice-templates,.libreservice-actual,.libreservice-credits) { width: auto; max-width: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: var(--idy-text); box-shadow: none; text-align: left; font: inherit; }
+.idyllic-v2 #wrap #topic.idy-topic .libreservice-author { font-size: 13px; }
+.idyllic-v2 #wrap #topic.idy-topic .libreservice-author strong { font-weight: 400; color: var(--idy-muted); }
+.idyllic-v2 #wrap #topic.idy-topic .libreservice-author span { display: inline; width: auto; margin: 0 0 0 4px; padding: 0; border-radius: 0; background: none; color: var(--idy-text); font-weight: 500; }
+.idyllic-v2 #wrap #topic.idy-topic .libreservice-templates { padding: 16px 0; border-block: 1px solid var(--idy-line); }
+.idyllic-v2 #wrap #topic.idy-topic .libreservice-templates em { display: block; margin-bottom: 8px; color: var(--idy-muted); font: 400 12px/1.5 "DM Sans",sans-serif; text-transform: none; }
+.idyllic-v2 #wrap #topic.idy-topic .libreservice-templates > span { display: inline-block; margin: 0 4px 6px 0; padding: 3px 8px; border: 1px solid var(--idy-line); border-radius: 5px; background: var(--idy-soft); color: var(--idy-text); font: 12px/1.6 Consolas,monospace; overflow-wrap: anywhere; }
+.idyllic-v2 #wrap #topic.idy-topic .actualshortdesc { margin-top: 8px; color: var(--idy-text); }
+.idyllic-v2 #wrap #topic.idy-topic .libreservice-images { display: grid; gap: 16px; width: 100%; }
+.idyllic-v2 #wrap #topic.idy-topic .libreservice-images img { display: block; max-width: 100%; height: auto; margin: 0; border: 1px solid var(--idy-line); border-radius: 12px; }
+.idyllic-v2 #wrap #topic.idy-topic .libreservice :is(.subtitle1,.__jeiTitle) { margin: 20px 0 12px; padding: 0; border: 0; background: none; color: var(--idy-text); font: 500 15px/1.5 "DM Sans",sans-serif; }
+.idyllic-v2 #wrap #topic.idy-topic .libreservice .__jeiTitle::before,
+.idyllic-v2 #wrap #topic.idy-topic .libreservice .__jeiTitle::after { content: none; }
+.idyllic-v2 #wrap #topic.idy-topic .libreservice-credits { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--idy-line); color: var(--idy-muted); font-size: 13px; }
+.idyllic-v2 #wrap #topic.idy-topic .post-content .codebox > p { margin: 0 0 12px; padding: 0 0 12px; border-bottom: 1px solid var(--idy-line); color: var(--idy-muted); font: 12px/1.5 Consolas,monospace; }
+.idyllic-v2 #wrap #topic.idy-topic .libreservice .libreservice-infos::before,
+.idyllic-v2 #wrap #topic.idy-topic .libreservice .libreservice-infos::after { content: none; }
+.idyllic-v2 #wrap #topic.idy-topic .libreservice .libreservice-author,
+.idyllic-v2 #wrap #topic.idy-topic .libreservice .libreservice-infos { display: block; position: static; }
+.idyllic-v2 #wrap #topic.idy-topic .libreservice .libreservice-templates { display: block; padding: 16px 0; border-block: 1px solid var(--idy-line); }
+.idyllic-v2 #wrap #topic.idy-topic .libreservice .libreservice-credits { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--idy-line); color: var(--idy-muted); font-size: 13px; }
+
+/* IDYLLIC - partie 4/4 : correctifs (halo, classifieds, coloration du code, pagination),
+   page profil et couche commune des pages natives. A charger en dernier. */
+
+/* ==========================================================================
+   IDYLLIC - patch 01 (17 novembre 2026)
+   Contenu : 1. halo  2. categories classifieds  3. coloration du code
+             4. pagination
+   ========================================================================== */
+
+/* 1. Halo : uniquement sur l'accueil (et le profil, a venir), comme sur les maquettes.
+      Les autres pages (rubrique, sujet...) n'ont pas de degrade en haut. */
+.idyllic-v2 .idy-header::before { content: none; }
+.idyllic-v2:has(#index.idy-home) .idy-header::before { content: ""; }
+
+/* 2. Categories "classifieds" : plus de dependance au script de l'ancien index_box.
+      Si une categorie contient une rubrique de type classified, on masque
+      la colonne Messages, comme le faisait l'ancien script. */
+.idyllic-v2 .idy-category:has(.idy-forum-row.type-classified) :is(.idy-count-posts, .idy-column-posts) { display: none; }
+.idyllic-v2 .idy-category:has(.idy-forum-row.type-classified) :is(.idy-forum-counts, .idy-column-counts) { grid-template-columns: minmax(0, 1fr); }
+
+/* 3. Coloration du code : palette propre a chaque theme.
+      Remplace les couleurs du theme highlight.js "railscasts" (concu pour fond sombre). */
+html.idyllic-theme {
+  --idy-code-comment: #6f6f6a;
+  --idy-code-keyword: #6858b8;
+  --idy-code-value: #c2410c;
+  --idy-code-name: #0f766e;
+}
+html.idyllic-theme[data-idyllic-theme="dark"] {
+  --idy-code-comment: #8f8f8b;
+  --idy-code-keyword: #c4b5fd;
+  --idy-code-value: #ffa58f;
+  --idy-code-name: #5eead4;
+}
+.idyllic-v2 #wrap #topic.idy-topic .hljs :where(span) { color: var(--idy-text); font-style: normal; font-weight: 400; }
+.idyllic-v2 #wrap #topic.idy-topic :is(.hljs-comment, .hljs-quote) { color: var(--idy-code-comment); font-style: normal; }
+.idyllic-v2 #wrap #topic.idy-topic :is(.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-doctag, .hljs-meta-keyword, .hljs-tag, .hljs-built_in) { color: var(--idy-code-keyword); }
+.idyllic-v2 #wrap #topic.idy-topic :is(.hljs-string, .hljs-number, .hljs-regexp, .hljs-link, .hljs-bullet, .hljs-symbol, .hljs-addition, .hljs-meta-string) { color: var(--idy-code-value); }
+.idyllic-v2 #wrap #topic.idy-topic :is(.hljs-attr, .hljs-attribute, .hljs-title, .hljs-name, .hljs-variable, .hljs-template-variable, .hljs-selector-id, .hljs-selector-class, .hljs-selector-attr, .hljs-selector-pseudo, .hljs-type, .hljs-section, .hljs-params) { color: var(--idy-code-name); }
+.idyllic-v2 #wrap #topic.idy-topic .hljs-deletion { color: var(--idy-code-comment); text-decoration: line-through; }
+
+/* 4. Pagination : pastilles numerotees. Les selecteurs visent le conteneur div.pagination,
+      jamais les mini-liens de pages dans les lignes de sujets (le script de topics_list_box
+      leur donne aussi la classe "pagination"). */
+.idyllic-v2 #wrap :is(.idy-viewforum, #topic.idy-topic) div.pagination {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  float: none; width: auto; height: auto; margin: 24px 0; padding: 0;
+  border: 0; background: none; box-shadow: none; color: var(--idy-muted);
+  font: 13px/1 ui-monospace, monospace;
+}
+.idyllic-v2 #wrap :is(.idy-viewforum, #topic.idy-topic) div.pagination:empty { display: none; }
+.idyllic-v2 #wrap #topic.idy-topic .topic-header > div.pagination { flex: 0 0 100%; margin: 4px 0 0; }
+.idyllic-v2 #wrap .idy-forum-intro div.pagination { display: none; } /* la maquette n'a que la pagination du bas */
+.idyllic-v2 #wrap :is(.idy-viewforum, #topic.idy-topic) div.pagination > :is(a, b, strong) {
+  display: inline-flex; align-items: center; justify-content: center;
+  box-sizing: border-box; min-width: 30px; height: 30px; margin: 0; padding: 0 9px;
+  border: 1px solid transparent; border-radius: 8px; background: none;
+  color: var(--idy-muted); font: inherit; text-decoration: none;
+}
+.idyllic-v2 #wrap :is(.idy-viewforum, #topic.idy-topic) div.pagination > a:hover { background: var(--idy-soft); color: var(--idy-text); }
+.idyllic-v2 #wrap :is(.idy-viewforum, #topic.idy-topic) div.pagination > :is(b, strong) { border-color: var(--idy-line); color: var(--idy-text); font-weight: 400; }
+.idyllic-v2 #wrap :is(.idy-viewforum, #topic.idy-topic) div.pagination > a:focus-visible { outline: 2px solid var(--idy-focus); outline-offset: 2px; }
+
+/* ==========================================================================
+   IDYLLIC - patch 02 (17 novembre 2026)
+   Contenu : A. halo du profil   B. page profil   C. couche commune pour les
+   pages natives (connexion, recherche, membres, messages prives, edition...)
+   La couche C ne s'applique pas a l'accueil, aux rubriques ni aux sujets.
+   ========================================================================== */
+
+/* A. Halo : le profil a le meme degrade que l'accueil sur la maquette. */
+.idyllic-v2:has(#profile.idy-profile) .idy-header::before { content: ""; }
+
+/* B. Profil */
+.idyllic-v2 #wrap #profile.idy-profile { padding: 0; color: var(--idy-text); }
+.idyllic-v2 #wrap #profile .idy-profile-hero {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 28px;
+  margin: 0 0 40px; padding: 0; border: 0; background: none;
+}
+.idyllic-v2 #wrap #profile .idy-profile-avatar {
+  width: 104px; height: 104px; overflow: hidden; border-radius: 50%;
+  background: linear-gradient(135deg, #ff9b80, #e286cb 55%, #96a0ec);
+}
+.idyllic-v2 #wrap #profile .idy-profile-avatar :is(img, a) { display: block; width: 100%; height: 100%; }
+.idyllic-v2 #wrap #profile .idy-profile-avatar img { max-width: none; object-fit: cover; border-radius: 50%; }
+.idyllic-v2 #wrap #profile .idy-profile-identity { min-width: 0; }
+.idyllic-v2 #wrap #profile .idy-profile-identity h1 {
+  margin: 0; padding: 0; border: 0; background: none; color: var(--idy-text);
+  font: 600 clamp(40px, 6vw, 64px)/1.05 "DM Sans", sans-serif; letter-spacing: -.045em;
+  text-transform: none; overflow-wrap: anywhere;
+}
+.idyllic-v2 #wrap #profile .idy-profile-identity :is(.idy-profile-rank, .idy-profile-status) { margin: 8px 0 0; color: var(--idy-muted); font-size: 14px; line-height: 1.5; }
+.idyllic-v2 #wrap #profile .idy-profile-identity .idy-profile-status { margin-top: 2px; font-size: 13px; }
+.idyllic-v2 #wrap #profile .idy-profile-identity .usr_grp_clr { color: inherit !important; }
+.idyllic-v2 #wrap #profile .idy-profile-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; align-self: start; }
+.idyllic-v2 #wrap #profile .idy-profile-actions :is(a, button, input[type="submit"]) {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 19px; border: 1px solid var(--idy-line);
+  border-radius: 999px; background: transparent; color: var(--idy-text); font: 400 14px/1.4 "DM Sans", sans-serif;
+  text-decoration: none; box-shadow: none; cursor: pointer;
+}
+.idyllic-v2 #wrap #profile .idy-profile-actions :is(a, button, input[type="submit"]):hover { background: var(--idy-soft); }
+.idyllic-v2 #wrap #profile .idy-profile-tabs { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 0 0 8px; border-bottom: 1px solid var(--idy-line); }
+.idyllic-v2 #wrap #profile .idy-profile-tabs a { padding: 9px 0; color: var(--idy-muted); font-size: 14px; text-decoration: none; }
+.idyllic-v2 #wrap #profile .idy-profile-tabs a:hover { color: var(--idy-text); }
+.idyllic-v2 #wrap #profile .idy-profile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; align-items: start; }
+.idyllic-v2 #wrap #profile .idy-profile-fields { grid-row: span 2; }
+.idyllic-v2 #wrap #profile .idy-profile-section { min-width: 0; margin: 0; padding: 32px 0 0; border: 0; background: none; box-shadow: none; }
+.idyllic-v2 #wrap #profile .idy-profile-section > h2 {
+  margin: 0; padding: 0 0 12px; border: 0; border-bottom: 1px solid var(--idy-line); background: none;
+  color: var(--idy-text); font: 500 14px/1.6 "DM Sans", sans-serif; text-transform: none;
+}
+.idyllic-v2 #wrap #profile dl.block-dl-default {
+  display: grid; grid-template-columns: minmax(96px, 170px) minmax(0, 1fr); gap: 4px 16px;
+  margin: 0; padding: 11px 0; border: 0; border-bottom: 1px solid var(--idy-line); background: none; font-size: 14px; line-height: 1.6;
+}
+.idyllic-v2 #wrap #profile dl.block-dl-default > dt { float: none; width: auto; margin: 0; padding: 0; color: var(--idy-muted); background: none; }
+.idyllic-v2 #wrap #profile dl.block-dl-default > dd { float: none; width: auto; min-width: 0; margin: 0; padding: 0; color: var(--idy-text); overflow-wrap: anywhere; }
+.idyllic-v2 #wrap #profile dl.block-dl-default a { color: inherit; }
+.idyllic-v2 #wrap #profile .idy-profile-rpg-image { margin: 0 0 8px; text-align: left; }
+.idyllic-v2 #wrap #profile .idy-profile-rpg-image img { max-width: 100%; height: auto; border-radius: 12px; }
+.idyllic-v2 #wrap #profile .idy-profile-admin-links { padding-top: 12px; color: var(--idy-muted); font-size: 14px; line-height: 2; }
+.idyllic-v2 #wrap #profile .idy-profile-admin-links a { color: var(--idy-text); }
+.idyllic-v2 #wrap #profile .ajax-profil_edit { margin-top: 6px; padding: 4px 12px; font-size: 12px; }
+@media (max-width: 800px) {
+  .idyllic-v2 #wrap #profile .idy-profile-hero { grid-template-columns: auto minmax(0, 1fr); gap: 20px; }
+  .idyllic-v2 #wrap #profile .idy-profile-avatar { width: 76px; height: 76px; }
+  .idyllic-v2 #wrap #profile .idy-profile-actions { grid-column: 1 / -1; }
+  .idyllic-v2 #wrap #profile .idy-profile-grid { grid-template-columns: minmax(0, 1fr); }
+  .idyllic-v2 #wrap #profile .idy-profile-fields { grid-row: auto; }
+  .idyllic-v2 #wrap #profile dl.block-dl-default { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+
+/* C. Couche commune pour les pages natives.
+      Seuls les rendus de couleur, de bordure et de forme sont repris : la mise en page
+      native reste en place. Le prefixe exclut l'accueil, les rubriques et les sujets. */
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap .page-header { margin: 0 0 32px; padding: 0; border: 0; background: none; box-shadow: none; color: var(--idy-text); }
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap :is(.page-header h1, .page-title) {
+  margin: 0; padding: 0; border: 0; background: none; color: var(--idy-text);
+  font: 600 clamp(32px, 5vw, 48px)/1.12 "DM Sans", sans-serif; letter-spacing: -.04em; text-transform: none;
+}
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap { padding-top: clamp(28px, 5vw, 64px); color: var(--idy-text); }
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap a:not(.btn) { color: var(--idy-text); text-decoration-color: var(--idy-line); text-underline-offset: 3px; }
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap a:not(.btn):hover { text-decoration-color: currentColor; }
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap :is(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid var(--idy-focus); outline-offset: 3px; }
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap .block { margin: 0 0 28px; padding: 0; border: 0; border-top: 1px solid var(--idy-line); border-radius: 0; background: transparent; box-shadow: none; color: var(--idy-text); }
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap .block-header { padding: 14px 0; border: 0; background: transparent; box-shadow: none; color: var(--idy-text); font: 500 14px/1.6 "DM Sans", sans-serif; text-transform: none; }
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap .block-content { padding: 0 0 16px; border: 0; background: transparent; box-shadow: none; color: var(--idy-text); }
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap .block-footer { border: 0; background: transparent; color: var(--idy-muted); }
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap :is(.box, .panel, .box-head, .box-body, .inner, .corners-top, .corners-bottom) { border-color: var(--idy-line); background-color: transparent; color: var(--idy-text); box-shadow: none; }
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap dl.block-dl-default { padding: 11px 0; border-bottom: 1px solid var(--idy-line); color: var(--idy-text); }
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap dl.block-dl-default > dt { color: var(--idy-muted); }
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap .btn { border: 1px solid var(--idy-line); border-radius: 999px; background: transparent; color: var(--idy-text); box-shadow: none; text-decoration: none; }
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap .btn:hover { background: var(--idy-soft); color: var(--idy-text); }
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap .btn.btn-default { border-color: var(--idy-text); background: var(--idy-text); color: var(--idy-bg); }
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap .btn.btn-default:hover { opacity: .85; background: var(--idy-text); color: var(--idy-bg); }
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap .btn.btn-flat { border-color: transparent; background: transparent; color: var(--idy-muted); }
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap .btn.btn-flat:hover { background: var(--idy-soft); color: var(--idy-text); }
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap :is(input[type="text"], input[type="password"], input[type="email"], input[type="number"], input[type="search"], input[type="url"], input[type="date"], select, textarea, .input-subtle, .inputbox) {
+  box-sizing: border-box; max-width: 100%; border: 1px solid var(--idy-line); border-radius: 10px;
+  background: transparent; color: var(--idy-text); font: inherit; box-shadow: none;
+}
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap :is(input[type="text"], input[type="password"], input[type="email"], input[type="number"], input[type="search"], input[type="url"], select, textarea):focus { border-color: var(--idy-focus); outline: 2px solid var(--idy-focus); outline-offset: 1px; }
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap :is(input, textarea)::placeholder { color: var(--idy-muted); opacity: 1; }
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap select option { background: var(--idy-surface); color: var(--idy-text); }
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap .form-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 20px 0 0; padding: 0; border: 0; background: none; }
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap :is(table.table1, table.forumline) { border-collapse: collapse; border: 0; background: transparent; color: var(--idy-text); }
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap :is(table.table1, table.forumline) :is(th, td) { border: 0; border-bottom: 1px solid var(--idy-line); background: transparent; color: var(--idy-text); }
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap :is(table.table1, table.forumline) th { color: var(--idy-muted); font: 12px/1.5 ui-monospace, monospace; font-weight: 400; text-align: left; text-transform: none; }
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap :is(.row1, .row2, .row3) { background: transparent; }
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap :is(.dropdown-box, .jqmWindow) { border: 1px solid var(--idy-line); border-radius: 12px; background: var(--idy-surface); color: var(--idy-text); box-shadow: 0 12px 36px #0002; }
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap div.pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; float: none; margin: 24px 0; padding: 0; background: none; border: 0; font: 13px/1 ui-monospace, monospace; }
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap div.pagination:empty { display: none; }
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap div.pagination > :is(a, b, strong) {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 30px; height: 30px;
+  margin: 0; padding: 0 9px; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--idy-muted); font: inherit; text-decoration: none;
+}
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap div.pagination > a:hover { background: var(--idy-soft); color: var(--idy-text); }
+.idyllic-v2:not(:has(.idy-home, .idy-viewforum, .idy-topic)) #wrap div.pagination > :is(b, strong) { border-color: var(--idy-line); color: var(--idy-text); font-weight: 400; }
